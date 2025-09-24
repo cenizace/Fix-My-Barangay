@@ -1,0 +1,7 @@
+.level-green { color: white; background-color: green; padding: 2px 6px; border-radius: 4px; }
+.level-orange { color: white; background-color: orange; padding: 2px 6px; border-radius: 4px; }
+.level-red { color: white; background-color: red; padding: 2px 6px; border-radius: 4px; }
+img.thumb {
+    max-width: 80px;
+    max-height: 80px;
+}

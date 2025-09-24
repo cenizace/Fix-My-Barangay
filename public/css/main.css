@@ -1,0 +1,277 @@
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    background: #f6f7f9;
+    margin: 0;
+    padding: 0;
+}
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 32px 8px 80px 8px;
+    background: #fff;
+    border-radius: 40px;
+    box-shadow: 0 24px 64px 0 rgba(60,60,60,0.22), 0 2px 12px 0 rgba(60,60,60,0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+.header {
+    width: 100%;
+    text-align: center;
+    padding: 24px 0 12px 0;
+}
+.header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #22c55e;
+    margin: 0;
+    letter-spacing: -1px;
+}
+.header p {
+    color: #888;
+    font-size: 1.05rem;
+    margin: 0;
+}
+.reports {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+}
+.report-card {
+    width: 90%;
+    margin-bottom: 28px;
+    background: #f8f9fb;
+    border-radius: 32px;
+    box-shadow: 0 16px 48px 0 rgba(60,60,60,0.22), 0 4px 16px 0 rgba(60,60,60,0.12);
+    padding: 0 0 20px 0;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+    transition: box-shadow 0.2s;
+    border: none;
+}
+.report-card .report-image {
+    width: 100%;
+    max-height: 260px;
+    object-fit: cover;
+    border-radius: 32px 32px 0 0;
+    margin-bottom: 0;
+    display: block;
+}
+.level {
+    display: block;
+    width: 100%;
+    padding: 8px 0;
+    border-radius: 0 0 0 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    text-align: left;
+    padding-left: 24px;
+    margin-bottom: 0;
+}
+.level-green { background: linear-gradient(90deg,#22c55e 0%,#00ff9f 100%); }
+.level-orange { background: linear-gradient(90deg,#f59e42 0%,#ffb800 100%); }
+.level-red { background: linear-gradient(90deg,#ef4444 0%,#ff3b30 100%); }
+.report-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #222;
+    margin: 16px 0 4px 24px;
+    letter-spacing: -0.5px;
+}
+.report-address {
+    font-size: 1rem;
+    color: #888;
+    margin-left: 24px;
+    margin-bottom: 2px;
+}
+.report-description {
+    font-size: 1rem;
+    color: #444;
+    margin-left: 24px;
+    margin-bottom: 8px;
+}
+.report-status {
+    margin-left: 24px;
+    margin-bottom: 0;
+}
+.status {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 12px;
+    font-weight: 600;
+    color: #fff;
+    font-size: 1rem;
+    margin-right: 8px;
+}
+.status-pending { background: #b0b3b8; }
+.status-responding { background: linear-gradient(90deg,#ffb800 0%,#f59e42 100%); }
+.status-fixed { background: linear-gradient(90deg,#00ff9f 0%,#22c55e 100%); }
+#showReportForm {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #22c55e;
+    color: #fff;
+    border: none;
+    border-radius: 32px;
+    padding: 16px 32px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    box-shadow: 0 2px 12px rgba(60,60,60,0.10);
+    cursor: pointer;
+    z-index: 10;
+    letter-spacing: 1px;
+}
+#showReportForm:hover {
+    background: #00ff9f;
+}
+#reportFormModal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.18);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+}
+#reportFormModal > div {
+    background: #fff;
+    padding: 32px 24px;
+    border-radius: 32px;
+    max-width: 500px;
+    width: 90vw;
+    box-shadow: 0 2px 24px rgba(60,60,60,0.12);
+    position: relative;
+}
+#closeReportForm {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #888;
+    cursor: pointer;
+}
+.report-form label {
+    font-weight: 500;
+    color: #222;
+    margin-bottom: 4px;
+    margin-top: 16px;
+}
+.report-form input, .report-form textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    font-size: 1rem;
+    background: #f6f7f9;
+    color: #222;
+    box-sizing: border-box;
+    margin-bottom: 16px;
+}
+.level-btn-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+.level-btn {
+    flex: 1;
+    padding: 10px 0;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #fff;
+    cursor: pointer;
+    background: #b0b3b8;
+    transition: background 0.2s;
+    color: #fff;
+    font-weight: 700;
+    border: 3px solid transparent;
+}
+.level-btn-green, .status-minor {
+    background: linear-gradient(90deg,#22c55e 0%,#00ff9f 100%) !important;
+}
+.level-btn-orange, .status-severe {
+    background: linear-gradient(90deg,#f59e42 0%,#ffb800 100%) !important;
+}
+.level-btn-red, .status-emergency {
+    background: linear-gradient(90deg,#ef4444 0%,#ff3b30 100%) !important;
+}
+.level-btn:hover {
+    filter: brightness(1.08);
+}
+.level-btn.selected {
+    border-width: 3px;
+    border-style: solid;
+}
+.level-btn.selected.level-btn-green {
+    border-color: #00ff9f !important;
+}
+.level-btn.selected.level-btn-orange {
+    border-color: #ffb800 !important;
+}
+.level-btn.selected.level-btn-red {
+    border-color: #ff3b30 !important;
+}
+.report-form button {
+    background: #22c55e;
+    color: #fff;
+    border-radius: 10px;
+    border: none;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 12px;
+    margin-top: 10px;
+    transition: background 0.2s;
+}
+.report-form button:hover {
+    background: #00ff9f;
+}
+@media (max-width: 600px) {
+    .container {
+        max-width: 100vw;
+        padding: 8px 0 80px 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    .header h1 {
+        font-size: 1.3rem;
+    }
+    .report-card {
+        border-radius: 24px;
+        box-shadow: 0 1px 8px rgba(0,255,159,0.08);
+        padding: 0 0 12px 0;
+    }
+    .report-card .report-image {
+        border-radius: 24px 24px 0 0;
+        max-height: 180px;
+    }
+    .report-title, .report-address, .report-description, .report-status {
+        margin-left: 12px;
+    }
+    #showReportForm {
+        width: 90vw;
+        left: 5vw;
+        transform: none;
+        padding: 14px 0;
+        font-size: 1rem;
+        border-radius: 20px;
+    }
+    #reportFormModal > div {
+        max-width: 98vw;
+        padding: 18px 6px;
+        border-radius: 20px;
+    }
+}
